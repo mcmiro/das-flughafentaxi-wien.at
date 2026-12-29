@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import usePrice from '@/hooks/use-price';
 import { CheckCircle } from 'lucide-react';
 import { useAtom } from 'jotai';
@@ -9,6 +10,11 @@ function PriceSection() {
   const { t } = useTranslation();
   const { getTotal, priceToAirport, priceFromAirport } = usePrice();
   const [orderForm] = useAtom(orderFormAtom);
+
+  // The price boxes change the page height, so the surrounding iframe has to grow
+  useEffect(() => {
+    window.parentIframe?.resize();
+  }, [priceToAirport, priceFromAirport]);
 
   return (
     <div className="mt-4 top-8">

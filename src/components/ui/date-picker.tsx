@@ -4,7 +4,7 @@ import * as React from 'react';
 import { UI } from '..';
 import { Calendar as CalendarIcon } from 'lucide-react';
 import { format } from 'date-fns';
-import { de } from 'date-fns/locale';
+import { de } from 'react-day-picker/locale';
 
 import { cn } from '@/lib/utils';
 import { useState } from 'react';
@@ -49,9 +49,10 @@ export function DatePicker({ section, onSelect }: DatePickerProps) {
         <UI.Calendar
           mode="single"
           selected={date}
-          fromDate={new Date()}
+          startMonth={new Date()}
+          disabled={{ before: new Date() }}
           onDayClick={handleSelect}
-          initialFocus
+          autoFocus
           locale={de}
         />
       </UI.PopoverContent>

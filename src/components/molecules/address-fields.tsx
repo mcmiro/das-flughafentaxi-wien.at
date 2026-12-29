@@ -6,6 +6,11 @@ import useDistrict from '@/hooks/use-district';
 import useStreet from '@/hooks/use-street';
 import { StreetModel } from '@/types/street';
 import { useTranslation } from 'react-i18next';
+import {
+  AddressPrefill,
+  findStreet,
+  getAddressPrefill,
+} from '@/lib/url-prefill';
 
 export interface AddressFormProps {
   form: FieldValues;
@@ -35,6 +40,8 @@ const AddressForm = ({ form, section }: AddressFormProps) => {
 
   const [streetInputFocus, setStreetInputFocus] = useState<boolean>(false);
   const addressListRef = useRef<HTMLDivElement>(null);
+  // values from the url, pending until they are written into the form
+  const prefillRef = useRef<AddressPrefill | null>(null);
 
   const townField = `${section}.town`;
   const districtField = `${section}.postal_code`;
@@ -47,20 +54,34 @@ const AddressForm = ({ form, section }: AddressFormProps) => {
 
   // handle get data from backend and set defaul values
   useEffect(() => {
-    getTownsAndDistricts();
+    getTownsAndDistricts((towns) => {
+      if (section !== 'customer') return;
+      prefillRef.current = getAddressPrefill(window.location.search, towns);
+      return prefillRef.current?.town;
+    });
   }, []);
 
   useEffect(() => {
     if (selectedTown) {
       const districts = handleDistricts(selectedTown);
-      setSelectedDistrict(districts[0]);
+      const prefillDistrict = districts.find(
+        (el) => el.postal_code === prefillRef.current?.postal_code
+      );
+      setSelectedDistrict(prefillDistrict ?? districts[0]);
       form.setValue(townField, selectedTown);
     }
   }, [selectedTown]);
 
   useEffect(() => {
     if (selectedDistrict) {
-      getStreets(selectedDistrict.postal_code);
+      const prefillAddress = prefillRef.current?.address;
+      getStreets(selectedDistrict.postal_code).then((streets) => {
+        // use the official spelling, unless the user changed the field meanwhile
+        const street = prefillAddress && findStreet(streets, prefillAddress);
+        if (street && form.getValues(addressField) === prefillAddress) {
+          form.setValue(addressField, street.name);
+        }
+      });
       form.setValue(districtField, selectedDistrict.postal_code);
     }
   }, [selectedDistrict]);
@@ -72,7 +93,14 @@ const AddressForm = ({ form, section }: AddressFormProps) => {
   useEffect(() => {
     if (selectedTown) {
       filterDistricts(selectedTown, getDistrict);
-      form.setValue(addressField, '');
+      const prefill = prefillRef.current;
+      if (prefill && prefill.postal_code === getDistrict) {
+        form.setValue(addressField, prefill.address);
+        form.setValue(numberField, prefill.number);
+        prefillRef.current = null;
+      } else {
+        form.setValue(addressField, '');
+      }
     }
   }, [getDistrict]);
 
@@ -201,7 +229,7 @@ const AddressForm = ({ form, section }: AddressFormProps) => {
                   />
                 </div>
               ) : (
-                <div className="!m-0"></div>
+                <div className="m-0!"></div>
               )}
               <UI.FormMessage />
             </UI.FormItem>

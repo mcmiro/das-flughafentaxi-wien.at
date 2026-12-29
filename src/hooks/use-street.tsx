@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { TownModel } from '@/types/town';
 import { StreetModel } from '@/types/street';
 
 export type DirectionProps = 'to-airport' | 'from-airport';
@@ -13,7 +12,7 @@ const useStreet = () => {
     postal_code: '',
   });
 
-  const getStreets = async (postalCode: string): Promise<TownModel[]> => {
+  const getStreets = async (postalCode: string): Promise<StreetModel[]> => {
     const dbData = await fetch(
       `${import.meta.env.VITE_APP_API_URL}/street/get/${postalCode}`
     )

@@ -22,7 +22,7 @@ function ReturnJourneySwitch({ form }: ReturnJourneySwitchProps) {
             </div>
             <UI.FormControl>
               <UI.Switch
-                className="!mt-0"
+                className="mt-0!"
                 checked={field.value}
                 onCheckedChange={field.onChange}
               />

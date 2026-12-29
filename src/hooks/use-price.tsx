@@ -105,7 +105,7 @@ const usePrice = () => {
   const handlePriceVehicle = (town: string, postal_code: string): number => {
     const vehicle = orderForm.product.vehicle;
 
-    const districts = additionalsAndTowns.towns[town];
+    const districts = additionalsAndTowns.towns?.[town];
     if (!districts) {
       return 0;
     }

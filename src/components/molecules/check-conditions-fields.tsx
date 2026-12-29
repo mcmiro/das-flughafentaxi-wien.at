@@ -1,13 +1,15 @@
 import { FieldValues } from 'react-hook-form';
 import { UI } from '..';
 import { useTranslation } from 'react-i18next';
+import { getLegalLinks } from '@/constants/legal-links';
 
 export interface CheckConditionsFieldProps {
   form: FieldValues;
 }
 
 function CheckConditionsField({ form }: CheckConditionsFieldProps) {
-  const { t } = useTranslation();
+  const { t, i18n } = useTranslation();
+  const legalLinks = getLegalLinks(i18n.language);
   return (
     <div className="mt-8">
       <UI.FormField
@@ -24,11 +26,21 @@ function CheckConditionsField({ form }: CheckConditionsFieldProps) {
             <div className="space-y-1 leading-none">
               <UI.FormLabel className="md:text-md">
                 {t('labelAndPlaceholder.legalCheck')}{' '}
-                <a href="./agb" target="_blank" className="underline">
+                <a
+                  href={legalLinks.termsAndConditions}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline"
+                >
                   {t('labelAndPlaceholder.termsAndConditions')}{' '}
                 </a>{' '}
                 {t('labelAndPlaceholder.and')}{' '}
-                <a href="./dsgvo" target="_blank" className="underline">
+                <a
+                  href={legalLinks.dataProtection}
+                  target="_blank"
+                  rel="noopener"
+                  className="underline"
+                >
                   {t('labelAndPlaceholder.dataProtection')}
                 </a>
                 .

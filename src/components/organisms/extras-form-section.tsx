@@ -8,6 +8,7 @@ import { useTranslation } from 'react-i18next';
 import { useAtom } from 'jotai';
 import { orderFormAtom } from '@/hooks/use-order-form';
 import { TriangleAlert } from 'lucide-react';
+import { getNotePrefill } from '@/lib/url-prefill';
 
 export interface ExtrasFormSectionProps {
   form: FieldValues;
@@ -20,6 +21,7 @@ function ExtrasFormSection({ form }: ExtrasFormSectionProps) {
 
   useEffect(() => {
     form.setValue('data.paymentMethod', paymentOptions[0].option);
+    form.setValue('data.description', getNotePrefill(window.location.search));
   }, []);
 
   const paymenOptionTranslation = (index: number) => {
