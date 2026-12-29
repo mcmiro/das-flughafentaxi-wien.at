@@ -14,7 +14,9 @@ const useTown = () => {
   const [towns, setTowns] = useState<string[]>();
   const [selectedTown, setSelectedTown] = useState<string>();
 
-  const getTownsAndDistricts = async (): Promise<TownModel> => {
+  const getTownsAndDistricts = async (
+    getInitialTown?: (towns: TownModel) => string | undefined
+  ): Promise<TownModel> => {
     try {
       const response = await fetch(
         `${import.meta.env.VITE_APP_API_URL}/towns/all`
@@ -34,7 +36,7 @@ const useTown = () => {
         towns: towns,
       });
 
-      handleTowns(towns);
+      handleTowns(towns, getInitialTown?.(towns));
       return towns;
     } catch (error) {
       console.error(error);
@@ -42,10 +44,10 @@ const useTown = () => {
     }
   };
 
-  const handleTowns = (towns: TownModel) => {
+  const handleTowns = (towns: TownModel, initialTown?: string) => {
     const parsedTowns = Object.keys(towns).map((town) => town);
     setTowns(parsedTowns);
-    setSelectedTown(parsedTowns[0]);
+    setSelectedTown(initialTown ?? parsedTowns[0]);
   };
 
   return {

@@ -11,7 +11,6 @@ import useI18n from './hooks/use-translation';
 import { useEffect, useRef, useState } from 'react';
 import { ResponseModel } from './types/response';
 import useOrderForm from '@/hooks/use-order-form';
-import '@iframe-resizer/child';
 
 function App() {
   const { t, i18n } = useTranslation();
@@ -64,6 +63,12 @@ function App() {
         setIsLoading(false);
       });
   };
+
+  // Load after the first render: if the iframe is measured while the page is
+  // still empty, it gets a height of 0px and can stay collapsed.
+  useEffect(() => {
+    import('@iframe-resizer/child');
+  }, []);
 
   useEffect(() => {
     if (!isModalOpen && wasModalOpenRef.current) {

@@ -25,7 +25,7 @@ const InputList = <T extends StreetModel>({
             )}
             <span
               onClick={() => onSelect(street)}
-              className={`relative flex w-full cursor-default select-none items-center py-1.5 pr-2 text-sm outline-none focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 ${
+              className={`relative flex w-full cursor-default select-none items-center py-1.5 pr-2 text-sm outline-hidden focus:bg-accent focus:text-accent-foreground data-[disabled]:pointer-events-none data-[disabled]:opacity-50 ${
                 selectedItem?.name === street.name ? 'pl-2' : 'pl-6'
               }`}
             >

@@ -9,7 +9,6 @@ export const returnJourneySchema = (t: TFunction) =>
     date: z
       .string()
       .optional()
-      .transform((value) => value)
       .refine(
         (value) => {
           const formData = getFormData();
@@ -25,7 +24,6 @@ export const returnJourneySchema = (t: TFunction) =>
     time: z
       .string()
       .optional()
-      .transform((value) => value)
       .refine(
         (value) => {
           const formData = getFormData();
